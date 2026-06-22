@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="JON'S Engineering provides licensed solar energy systems, electrical installations, maintenance, solar water pumping, and backup power systems in Nairobi, Kenya.">
+    <meta name="keywords" content="electrical engineer Nairobi, solar installation Kenya, electrical maintenance, solar backup systems, solar water pumping">
+    <meta name="author" content="JON'S Engineering">
+    <title>JON'S Engineering | Solar Energy & Electrical Solutions</title>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Electrician",
+        "name": "JON'S Engineering",
+        "description": "Solar energy and electrical engineering services for residential, commercial, and industrial clients.",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Jamii Business Center, Sheikh Karume Road",
+            "addressLocality": "Nairobi",
+            "addressCountry": "KE"
+        },
+        "telephone": "+254759392866",
+        "email": "jonsengineering24@gmail.com",
+        "areaServed": "Kenya"
+    }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0A3A5A;
+            --accent-amber: #F5A623;
+            --accent-cyan: #16B8C9;
+            --dark-grey: #1E1E1E;
+            --light-grey: #F7F7F7;
+            --white: #ffffff;
+            --shadow-soft: 0 18px 45px rgba(10,58,90,0.13);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-grey);
+            overflow-x: hidden;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-amber), var(--accent-cyan));
+            z-index: 1001;
+            transition: width 0.2s ease;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(10,58,90,0.96);
+            backdrop-filter: blur(12px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: padding 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding-top: 0.7rem;
+            padding-bottom: 0.7rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 0;
+        }
+
+        .logo span {
+            color: var(--accent-amber);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:not(.quote-btn)::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-amber);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-amber);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .quote-btn {
+            background: var(--accent-amber);
+            color: var(--primary-blue) !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 800;
+            box-shadow: 0 8px 18px rgba(245,166,35,0.25);
+        }
+
+        .quote-btn:hover {
+            background: #e09512;
+            color: var(--white) !important;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--white);
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        section {
+            padding: 5rem 8%;
+        }
+
+        .hero {
+            background:
+                linear-gradient(rgba(10,58,90,0.84), rgba(10,58,90,0.94)),
+                url('images/IMG-20260601-WA0041.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: '';
+            position: absolute;
+            border-radius: 999px;
+            z-index: -1;
+            opacity: 0.55;
+            filter: blur(2px);
+            animation: floatGlow 8s ease-in-out infinite;
+        }
+
+        .hero::before {
+            width: 18rem;
+            height: 18rem;
+            background: radial-gradient(circle, rgba(245,166,35,0.5), transparent 65%);
+            top: 12%;
+            left: 8%;
+        }
+
+        .hero::after {
+            width: 24rem;
+            height: 24rem;
+            background: radial-gradient(circle, rgba(22,184,201,0.35), transparent 65%);
+            bottom: 8%;
+            right: 8%;
+            animation-delay: -3s;
+        }
+
+        .hero-content {
+            max-width: 920px;
+            animation: heroRise 0.9s ease both;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 6vw, 4.8rem);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            text-shadow: 0 14px 35px rgba(0,0,0,0.25);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-kicker {
+            color: var(--accent-amber);
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(130px, 1fr));
+            gap: 1rem;
+            margin: 2rem auto 1rem;
+            max-width: 720px;
+        }
+
+        .hero-stat {
+            border: 1px solid rgba(255,255,255,0.28);
+            background: rgba(255,255,255,0.08);
+            border-radius: 8px;
+            padding: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-stat strong {
+            display: block;
+            color: var(--accent-amber);
+            font-size: 1.6rem;
+            line-height: 1.1;
+        }
+
+        .hero-stat span {
+            display: block;
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 800;
+            margin: 0.5rem;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent-amber);
+            color: var(--primary-blue);
+            box-shadow: 0 12px 26px rgba(245,166,35,0.3);
+        }
+
+        .btn-primary:hover {
+            background: #e09512;
+            transform: translateY(-3px);
+            box-shadow: 0 16px 34px rgba(245,166,35,0.4);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-blue);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-amber), var(--accent-cyan));
+            margin: 0.5rem auto 0;
+            border-radius: 999px;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 280px;
+            background: var(--light-grey);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        .trust-badge {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .badge {
+            background: var(--light-grey);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .badge:hover {
+            background: #fff1d8;
+            transform: translateY(-2px);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 1.8rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-amber), var(--accent-cyan));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 8px;
+            background: #fff1d8;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.2rem;
+            transition: transform 0.35s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: translateY(-4px) rotate(-3deg) scale(1.08);
+        }
+
+        .service-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 0.8rem;
+            font-size: 1.25rem;
+            line-height: 1.25;
+        }
+
+        .service-tag {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+            background: rgba(22,184,201,0.12);
+            color: var(--primary-blue);
+            border-radius: 30px;
+            padding: 0.3rem 0.75rem;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .service-list {
+            list-style: none;
+            margin: 1rem 0 0;
+            display: grid;
+            gap: 0.55rem;
+        }
+
+        .service-list li {
+            position: relative;
+            padding-left: 1.4rem;
+            color: #3d3d3d;
+            font-size: 0.95rem;
+        }
+
+        .service-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-amber);
+        }
+
+        .service-link {
+            display: inline-block;
+            color: var(--primary-blue);
+            font-weight: 800;
+            margin-top: auto;
+            padding-top: 1.2rem;
+            text-decoration: none;
+        }
+
+        .service-link:hover {
+            color: var(--accent-amber);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            color: var(--primary-blue);
+        }
+
+        .result-tag {
+            display: inline-block;
+            background: #fff1d8;
+            color: var(--primary-blue);
+            border-radius: 30px;
+            padding: 0.35rem 0.8rem;
+            font-size: 0.85rem;
+            font-weight: 800;
+            margin-top: 1rem;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 0.3rem;
+            right: 1.5rem;
+            color: var(--accent-amber);
+            font-size: 4rem;
+            line-height: 1;
+            opacity: 0.35;
+        }
+
+        .testimonial-card p {
+            margin-bottom: 1.2rem;
+        }
+
+        .testimonial-card strong {
+            color: var(--primary-blue);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .gallery-item {
+            background: var(--light-grey);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.82);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            z-index: 1200;
+        }
+
+        .lightbox.show {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: min(920px, 92vw);
+            max-height: 82vh;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+        }
+
+        .lightbox button {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.2rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: var(--accent-amber);
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            cursor: pointer;
+            font-weight: 800;
+        }
+
+        .contact-section {
+            background:
+                linear-gradient(rgba(10,58,90,0.94), rgba(10,58,90,0.98)),
+                url('images/IMG-20260601-WA0041.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+        }
+
+        .contact-section .section-title {
+            color: var(--white);
+        }
+
+        .contact-intro {
+            max-width: 720px;
+            margin: -2rem auto 3rem;
+            text-align: center;
+            color: rgba(255,255,255,0.88);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: minmax(280px, 1fr) minmax(280px, 0.85fr);
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-form,
+        .contact-info {
+            min-width: 280px;
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 8px;
+            padding: 2rem;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 18px 45px rgba(0,0,0,0.18);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .field-group {
+            margin-bottom: 1rem;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: rgba(255,255,255,0.92);
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            outline: none;
+            transition: box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            box-shadow: 0 0 0 3px rgba(245,166,35,0.45);
+            transform: translateY(-2px);
+        }
+
+        .contact-form button {
+            background: var(--accent-amber);
+            color: var(--primary-blue);
+            border: none;
+            cursor: pointer;
+            font-weight: 800;
+            width: 100%;
+        }
+
+        .form-note {
+            color: rgba(255,255,255,0.75);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .contact-card {
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            gap: 1rem;
+            align-items: start;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 8px;
+            padding: 1.2rem;
+            backdrop-filter: blur(14px);
+        }
+
+        .contact-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: var(--accent-amber);
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .contact-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-card p,
+        .contact-card a {
+            color: rgba(255,255,255,0.86);
+            text-decoration: none;
+        }
+
+        .contact-card a:hover {
+            color: var(--accent-amber);
+        }
+
+        .contact-cta {
+            background: var(--accent-amber);
+            color: var(--primary-blue);
+            border-radius: 8px;
+            padding: 1.2rem;
+            text-align: center;
+            font-weight: 800;
+            text-decoration: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .contact-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(245,166,35,0.28);
+        }
+
+        footer {
+            background: var(--dark-grey);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent-amber);
+            color: var(--primary-blue);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 88px;
+            right: 30px;
+            background: #25D366;
+            color: var(--white);
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 12px 30px rgba(37,211,102,0.35);
+            z-index: 999;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 16px 36px rgba(37,211,102,0.45);
+        }
+
+        .form-status {
+            min-height: 1.5rem;
+            color: var(--accent-amber);
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes heroRise {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatGlow {
+            0%, 100% {
+                transform: translate3d(0,0,0) scale(1);
+            }
+            50% {
+                transform: translate3d(18px,-20px,0) scale(1.08);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+                animation: menuDrop 0.25s ease both;
+            }
+
+            section {
+                padding: 3rem 5%;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .btn {
+                width: min(100%, 280px);
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-wrapper,
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            @keyframes menuDrop {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <nav class="navbar">
+        <div class="logo">JON'S <span>ENGINEERING</span></div>
+        <div class="hamburger" id="hamburger">&#9776;</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#services" class="nav-link">Services</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#gallery" class="nav-link">Gallery</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+            <li><a href="#contact" class="quote-btn">Get a Quote</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-kicker">Solar Energy &amp; Electrical Engineers in Nairobi</div>
+            <h1>Powering Your Progress</h1>
+            <p>Solar energy and electrical solutions for homes, businesses, farms, and industrial sites across East Africa.</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><strong>9+</strong><span>Years Experience</span></div>
+                <div class="hero-stat"><strong>24/7</strong><span>Emergency Support</span></div>
+                <div class="hero-stat"><strong>100+</strong><span>Projects Delivered</span></div>
+            </div>
+            <a href="#contact" class="btn btn-primary">Request a Quote</a>
+            <a href="#projects" class="btn btn-outline">View Our Work</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p><strong>JON'S Engineering</strong> has grown into a trusted name for solar energy and electrical solutions, with over 9 years of experience serving clients across East Africa.</p>
+                <p>We specialize in solar panel installation, backup power, solar water pumping, and dependable electrical works. Our team is licensed, insured, and committed to safety and reliability in Kenya and beyond.</p>
+                <p>From our base in Kenya, we have successfully completed electrical and solar projects in Ethiopia, Sudan, and many parts of East Africa.</p>
+                <p>Our work covers site inspections, electrical design, installation, testing, troubleshooting, and long-term maintenance. Whether we are wiring a new building, upgrading a control panel, installing solar backup, or supporting a commercial facility, we focus on clean workmanship, reliable systems, and clear communication from start to finish.</p>
+                <p>We understand that power problems can stop homes, shops, farms, and factories from running properly. That is why we respond quickly, recommend practical solutions, and build systems that are safe, efficient, and ready for daily use.</p>
+               
+            </div>
+            <div class="about-image">
+                <img src="images/IMG-20260601-WA0021.jpg" alt="JON'S Engineering team">
+            </div>
+        </div>
+    </section>
+
+    <section id="services" style="background: var(--light-grey);">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">&#9728;</div>
+                <span class="service-tag">Main focus</span>
+                <h3>Solar Panel Installation</h3>
+                <p>Custom solar energy systems designed for homes, shops, offices, farms, schools, and industrial sites.</p>
+                <ul class="service-list">
+                    <li>Site survey, load assessment, and system sizing</li>
+                    <li>Panel mounting, inverter setup, and protection devices</li>
+                    <li>Grid-tied, hybrid, and off-grid solar options</li>
+                </ul>
+                <a class="service-link" href="#contact">Plan solar system</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#128267;</div>
+                <span class="service-tag">Power during outages</span>
+                <h3>Solar Backup Systems</h3>
+                <p>Battery and inverter backup systems that keep essential appliances and business operations running.</p>
+                <ul class="service-list">
+                    <li>Battery banks, inverters, and changeover setup</li>
+                    <li>Backup planning for homes, offices, and shops</li>
+                    <li>User guidance, testing, and after-service support</li>
+                </ul>
+                <a class="service-link" href="#contact">Get backup quote</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#128167; &#9728;</div>
+                <span class="service-tag">Farms &amp; boreholes</span>
+                <h3>Solar Water Pumping</h3>
+                <p>Solar-powered water movement for irrigation, livestock, boreholes, tanks, and remote sites.</p>
+                <ul class="service-list">
+                    <li>Pump sizing and solar matching</li>
+                    <li>Controller, tank, and pipework coordination</li>
+                    <li>Practical systems for daily field use</li>
+                </ul>
+                <a class="service-link" href="#contact">Design pumping</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#128295; &#9728;</div>
+                <span class="service-tag">Long-term performance</span>
+                <h3>Solar Maintenance &amp; Repairs</h3>
+                <p>Inspection, cleaning, fault tracing, and repair services for solar systems that need reliable output.</p>
+                <ul class="service-list">
+                    <li>Panel cleaning and performance checks</li>
+                    <li>Battery, inverter, and charge controller diagnosis</li>
+                    <li>Preventive maintenance for installed systems</li>
+                </ul>
+                <a class="service-link" href="#contact">Book maintenance</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#9889; &#9728;</div>
+                <span class="service-tag">Energy planning</span>
+                <h3>Solar Energy Audits</h3>
+                <p>Clear advice on energy usage, solar capacity, battery needs, and practical ways to reduce power costs.</p>
+                <ul class="service-list">
+                    <li>Load profiling for homes and businesses</li>
+                    <li>Solar upgrade and expansion recommendations</li>
+                    <li>Cost-saving guidance before installation</li>
+                </ul>
+                <a class="service-link" href="#contact">Request audit</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#128161; &#9728;</div>
+                <span class="service-tag">Outdoor efficiency</span>
+                <h3>Solar Security &amp; Outdoor Lighting</h3>
+                <p>Solar-powered lighting for compounds, pathways, parking areas, farms, and commercial properties.</p>
+                <ul class="service-list">
+                    <li>Solar floodlights and security lighting</li>
+                    <li>Automatic lighting controls and timers</li>
+                    <li>Neat installation for safer outdoor spaces</li>
+                </ul>
+                <a class="service-link" href="#contact">Light my site</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#128268;</div>
+                <span class="service-tag">Homes &amp; new builds</span>
+                <h3>Electrical Installations</h3>
+                <p>Complete electrical setup for houses, shops, offices, and new construction projects.</p>
+                <ul class="service-list">
+                    <li>Wiring, sockets, lighting, and DB boards</li>
+                    <li>System testing and safety checks</li>
+                    <li>Clean, labeled, easy-to-maintain work</li>
+                </ul>
+                <a class="service-link" href="#contact">Book inspection</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#127981;</div>
+                <span class="service-tag">Commercial scale</span>
+                <h3>Industrial &amp; Commercial Electrical Works</h3>
+                <p>Electrical systems for facilities that need dependable power, controls, and uptime.</p>
+                <ul class="service-list">
+                    <li>MCC panels, machinery hookups, and controls</li>
+                    <li>Security lighting and facility upgrades</li>
+                    <li>Work planned around business operations</li>
+                </ul>
+                <a class="service-link" href="#contact">Discuss project</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card"><img src="images/IMG-20260601-WA0041.jpg" alt="Solar Backup"><div class="project-info"><h3>50kW Solar Backup</h3><p>City Supermarket - Reduced energy costs by 40%</p><span class="result-tag">40% lower power costs</span></div></div>
+            <div class="project-card"><img src="images/IMG-20260601-WA0024.jpg" alt="Industrial"><div class="project-info"><h3>Motor Control Installation</h3><p>Manufacturing plant - Full MCC panel upgrade</p><span class="result-tag">Completed with zero downtime</span></div></div>
+            <div class="project-card"><img src="images/IMG-20260601-WA0030.jpg" alt="Water Pumping"><div class="project-info"><h3>Solar Water Pumping</h3><p>20-acre farm - Reliable irrigation system</p><span class="result-tag">Irrigation stabilized</span></div></div>
+            <div class="project-card"><img src="images/IMG-20260601-WA0045.jpg" alt="Control Room"><div class="project-info"><h3>Control Room Electrical</h3><p>Tech company - Clean, organized panel work</p><span class="result-tag">Improved system reliability</span></div></div>
+            <div class="project-card"><img src="images/IMG-20260601-WA0027.jpg" alt="Before and after"><div class="project-info"><h3>Before &amp; After Electrical Upgrade</h3><p>Residential home - Modernized wiring and fixtures</p><span class="result-tag">Safer, more efficient home</span></div></div>
+            <div class="project-card"><img src="images/IMG-20260601-WA0033.jpg" alt="Engineering team"><div class="project-info"><h3>Engineering Team at Work</h3><p>Various projects - Skilled team delivering quality results</p><span class="result-tag">Trusted by 100+ clients</span></div></div>
+             <div class="project-card"><img src="images/IMG-20260601-WA0024.jpg" alt=""><div class="project-info"><h3> 20kW Solar Backup for School</h3><p>Ensured continuous power for critical operations</p><span class="result-tag">computers stay online during outages</span></div></div>
+                <div class="project-card"><img src="images/IMG-20260601-WA0055.jpg" alt=""><div class="project-info"><h3> 5kW Solar System for Clinic</h3><p>Provided reliable power for medical equipment and lighting</p><span class="result-tag">Improved healthcare services</span></div></div>
+                <div class="project-card"><img src="images/IMG-20260601-WA0060.jpg" alt=""><div class="project-info"><h3> 50kW Solar Rooftop Installation</h3><p>provided the largest commercial rooftop solar installation in the county</p><span class="result-tag"> Largest commercial rooftop in county</span></div></div>
+                
+        </div>
+
+    </section>
+
+    <section id="testimonials" style="background: var(--light-grey);">
+        <h2 class="section-title">Client Feedback</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p>Jon's team handled our backup system neatly and explained every stage before installation. The shop now runs through outages without stress.</p>
+                <strong>Grace M.</strong><br>
+                <span>Retail Business Owner</span>
+            </div>
+            <div class="testimonial-card">
+                <p>The fault finding was fast and professional. They restored our production line and gave us a maintenance plan that made sense.</p>
+                <strong>Peter K.</strong><br>
+                <span>Factory Supervisor</span>
+            </div>
+            <div class="testimonial-card">
+                <p>Our borehole solar pump has been reliable since day one. Good workmanship, tidy cabling, and responsive support.</p>
+                <strong>Mary W.</strong><br>
+                <span>Farm Manager</span>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="gallery" style="background: var(--light-grey);">
+        <h2 class="section-title">Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="images/IMG-20260601-WA0030.jpg" alt="Electrical panel installation"></div>
+            <div class="gallery-item"><img src="images/IMG-20260601-WA0041.jpg" alt="Solar installation"></div>
+            <div class="gallery-item"><img src="images/IMG-20260601-WA0036.jpg" alt="Technician at work"></div>
+            <div class="gallery-item"><img src="images/IMG-20260601-WA0045.jpg" alt="Control room electrical work"></div>
+            <div class="gallery-item"><img src="images/IMG-20260601-WA0027.jpg" alt="Before and after project"></div>
+            <div class="gallery-item"><img src="images/IMG-20260601-WA0047.jpg" alt="Engineering team work"></div>
+            <div class="gallery-item"><img src="images/IMG-20260601-WA0057.jpg" alt="Solar installation"></div>
+            <div class="gallery-item"><img src="images/IMG-20260601-WA0053.jpg" alt="Solar installation"></div>
+            <div class="gallery-item"><img src="images/IMG-20260601-WA0039.jpg" alt="Additional project photo 1"></div>
+            <div class="gallery-item"><img src="images/IMG-20260601-WA0041.jpg" alt="Additional project photo 2"></div>
+            <div class="gallery-item"><img src="images/IMG-20260601-WA0069.jpg" alt="Additional project photo 3"></div>
+            <div class="gallery-item"><img src="images/IMG-20260601-WA0070.jpg" alt="Additional project photo 4"></div>
+            <div class="gallery-item"><img src="images/IMG-20260601-WA0060.jpg" alt="Additional project photo 5"></div>
+            <div class="gallery-item"><img src="images/IMG-20260601-WA0033.jpg" alt="Additional project photo 5"></div>
+            <div class="gallery-item"><img src="images/IMG-20260601-WA0069.jpg" alt="Additional project photo 5"></div>
+            <div class="gallery-item"><img src="images/IMG-20260601-WA0024.jpg" alt="Additional project photo 5"></div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="contact-intro">Tell us what you need installed, repaired, or inspected. We will prepare your request for WhatsApp so you can send it directly and get a faster response.</p>
+        <div class="contact-wrapper">
+            <form class="contact-form" id="quoteForm">
+                <div class="form-row">
+                    <div class="field-group">
+                        <label for="name">Your Name *</label>
+                        <input type="text" placeholder="John Mwangi" id="name" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" placeholder="+254 700 000 000" id="phone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" placeholder="you@example.com" id="email">
+                    </div>
+                    <div class="field-group">
+                        <label for="service">Service Needed</label>
+                        <select id="service">
+                            <option>Electrical Installations</option>
+                            <option>Electrical Maintenance</option>
+                            <option>Solar Panels</option>
+                            <option>Solar Water Pumping</option>
+                            <option>Solar Backup</option>
+                            <option>Industrial/Commercial</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label for="message">Project Details *</label>
+                    <textarea rows="5" placeholder="Describe the location, issue, or system you want installed..." id="message" required></textarea>
+                </div>
+                <button class="btn btn-primary" type="submit">Send Message</button>
+                <div class="form-status" id="formStatus"></div>
+                <p class="form-note">Your message opens in WhatsApp first, so you can review it before sending.</p>
+            </form>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="contact-card-icon">&#9742;</div>
+                    <div>
+                        <h3>Call Us</h3>
+                        <p><a href="tel:+254759392866">+254 759 392 866</a></p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon">&#9993;</div>
+                    <div>
+                        <h3>Email</h3>
+                        <p><a href="mailto:jonsengineering24@gmail.com">jonsengineering24@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon">&#128205;</div>
+                    <div>
+                        <h3>Location</h3>
+                        <p>Sheikh Karume Road, Nairobi, Kenya jamii business center </p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon">&#9201;</div>
+                    <div>
+                        <h3>Office Hours</h3>
+                        <p>Mon-Fri 8am-5pm<br>Emergency support available 24/7</p>
+                    </div>
+                </div>
+                <a class="contact-cta" href="https://wa.me/254759392866?text=Hello%20John's%20Engineering%2C%20I%20need%20urgent%20electrical%20or%20solar%20support.">Chat on WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 JON'S Engineering - Powering Your Progress. All rights reserved.</p>
+    </footer>
+
+    <a href="#home" class="back-to-top" id="backToTop">&#8593;</a>
+    <a href="https://wa.me/254759392866?text=Hello%20John's%20Engineering%2C%20I%20would%20like%20a%20quote." class="whatsapp-float" aria-label="Chat on WhatsApp">&#9742;</a>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button type="button" id="lightboxClose" aria-label="Close gallery image">&times;</button>
+        <img src="" alt="" id="lightboxImage">
+    </div>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const navbar = document.querySelector('.navbar');
+        const progressBar = document.getElementById('progressBar');
+        const backBtn = document.getElementById('backToTop');
+        const quoteForm = document.getElementById('quoteForm');
+        const formStatus = document.getElementById('formStatus');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-link, .quote-btn').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        const revealItems = document.querySelectorAll('section > *, .service-card, .project-card, .gallery-item');
+        revealItems.forEach((item, index) => {
+            item.classList.add('reveal');
+            item.style.transitionDelay = `${Math.min(index % 6, 5) * 70}ms`;
+        });
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealItems.forEach(item => revealObserver.observe(item));
+
+        document.querySelectorAll('.gallery-item img').forEach(image => {
+            image.addEventListener('click', () => {
+                lightboxImage.src = image.src;
+                lightboxImage.alt = image.alt;
+                lightbox.classList.add('show');
+                lightbox.setAttribute('aria-hidden', 'false');
+            });
+        });
+
+        const closeLightbox = () => {
+            lightbox.classList.remove('show');
+            lightbox.setAttribute('aria-hidden', 'true');
+            lightboxImage.src = '';
+        };
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', event => {
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && lightbox.classList.contains('show')) {
+                closeLightbox();
+            }
+        });
+
+        quoteForm.addEventListener('submit', event => {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !phone || !message) {
+                formStatus.textContent = 'Please add your name, phone number, and message.';
+                return;
+            }
+
+            const text = `Hello John's Engineering, my name is ${name}. I need help with ${service}. Phone: ${phone}. Email: ${email || 'Not provided'}. Message: ${message}`;
+            const whatsappUrl = `https://wa.me/254759392866?text=${encodeURIComponent(text)}`;
+            formStatus.textContent = 'Opening WhatsApp with your quote request...';
+            window.open(whatsappUrl, '_blank');
+            quoteForm.reset();
+        });
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            progressBar.style.width = scrolled + '%';
+            navbar.classList.toggle('scrolled', winScroll > 20);
+            backBtn.classList.toggle('show', winScroll > 300);
+
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-link');
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (winScroll >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
